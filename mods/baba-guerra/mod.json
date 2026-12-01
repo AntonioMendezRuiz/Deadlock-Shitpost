@@ -1,0 +1,13 @@
+{
+  "id": "baba-guerra",
+  "name": "Baba",
+  "version": "1.15.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Audio de \"Y hace, ¡PUM! Ya está aquí la guerra\" en Abuelita Patas Largas y audio personalizado en la ultimate de Baba.",
+  "enabled": true,
+  "addons": [
+    "pak15_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}

@@ -24,7 +24,7 @@ El instalador:
 
 - Detecta Deadlock automáticamente (registro de Steam + `libraryfolders.vdf` + todos los discos).
 - Copia los VPK de los mods elegidos a `game\citadel\addons`.
-- Agrega los paths de mods a `gameinfo.gi` (con copia de seguridad).
+- Agrega las rutas de mods a `gameinfo.gi` (con copia de seguridad).
 - Aplica parches de localización (con copia de seguridad).
 - Guarda el estado original en `state\`.
 
@@ -48,9 +48,10 @@ y los archivos originales. Después reinicia Deadlock.
 
 | Personaje | Descripción |
 |---|---|
+| Baba | Audio de "Y hace, ¡PUM! Ya está aquí la guerra" en Abuelita Patas Largas y audio personalizado en la ultimate. |
 | Billy | Camiseta del Real Betis para Billy. |
 | Grey Talon | Cubo de Glovo con logo para Grey Talon (reemplaza el carcaj y quita la falda). |
-| Infernus | Audio de "A robar carteras" al usar Flame Dash y habilidad renombrada. |
+| Infernus | Audio de "Paso que voy ardiendo" al usar Flame Dash y habilidad renombrada. |
 | Mo & Krill | Camiseta roja del PSOE con logo para Mo & Krill. |
 | Rat King | Bandera de Rat King con logo PP, audio de la definitiva y texto "¡Por España!". |
 

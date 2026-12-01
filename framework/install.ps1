@@ -139,14 +139,14 @@ function Resolve-GamePath {
         if(Test-Path (Join-Path $cand "game\citadel\gameinfo.gi")){ return $cand }
     }
     $rootsTxt = (($steamApps | ForEach-Object { Split-Path $_ -Parent } | Select-Object -Unique) -join " | ")
-    Fail "No pude detectar Deadlock automaticamente. Librerias revisadas: $rootsTxt. Proba con -GamePath ""X:\ruta\a\common\Deadlock"""
+    Fail "No he podido detectar Deadlock de forma automatica. Carpetas revisadas: $rootsTxt. Prueba con -GamePath ""X:\ruta\a\common\Deadlock"""
 }
 
 function Assert-GameClosed {
     if($Force){ return }
     $p = @(Get-Process -Name "deadlock" -ErrorAction SilentlyContinue)
     if($p.Count -gt 0){
-        Fail "Deadlock esta abierto (PID $($p.Id -join ', ')). Cerralo y volve a intentar (o usa -Force)."
+        Fail "Deadlock esta abierto (PID $($p.Id -join ', ')). Cierra Deadlock y vuelve a intentar (o usa -Force)."
     }
 }
 
@@ -278,7 +278,7 @@ function Read-ModSelection {
     while($true){
         $tries++
         if($tries -gt 20){ Fail "Demasiados intentos de seleccion." }
-        $raw = Read-Host ("Seleccion [1-{0}, A=todos, N=ninguno] (Enter = {1})" -f $items.Count, $defText)
+        $raw = Read-Host ("Elige [1-{0}, A=todos, N=ninguno] (Enter = {1})" -f $items.Count, $defText)
         $chosen = @()
         if([string]::IsNullOrWhiteSpace($raw)){
             if($defNums.Count -gt 0){
@@ -296,7 +296,7 @@ function Read-ModSelection {
             $chosen = @($items)
         } elseif($raw -match '^(n|none|ninguno|0)$'){
             if($AllowNone){ return @() }
-            Warn "Elegi al menos un mod."
+            Warn "Elige al menos un mod."
             continue
         } else {
             $bad = @()
@@ -308,9 +308,9 @@ function Read-ModSelection {
                 }
                 $chosen += $items[$idx - 1]
             }
-            if($bad.Count -gt 0){ Warn "Opcion invalida: $($bad -join ', ')"; continue }
+            if($bad.Count -gt 0){ Warn "Opcion no valida: $($bad -join ', ')"; continue }
         }
-        if(-not $chosen -and -not $AllowNone){ Warn "Elegi al menos un mod."; continue }
+        if(-not $chosen -and -not $AllowNone){ Warn "Elige al menos un mod."; continue }
         return @($chosen | Sort-Object id -Unique)
     }
 }
@@ -433,19 +433,19 @@ function Ensure-State {
 function Enable-GameInfoPaths {
     $raw = [System.IO.File]::ReadAllText($gi)
     if($raw -match "(?m)^\s*Mod\s+citadel\s*$"){
-        Info "gameinfo.gi ya tenia los paths del mod."
+        Info "gameinfo.gi ya tenia las rutas del mod."
         return $false
     }
     $nl     = if($raw -match "`r`n"){ "`r`n" } else { "`n" }
     $anchor = "`t`t`tGame`t`t`t`tcitadel"
     $idx    = $raw.IndexOf($anchor)
-    if($idx -lt 0){ Fail "No encontre la linea 'Game citadel' en gameinfo.gi." }
+    if($idx -lt 0){ Fail "No he encontrado la linea 'Game citadel' en gameinfo.gi." }
     $block  = "`t`t`tMod`t`t`t`tcitadel$nl" +
               "`t`t`tWrite`t`t`t`tcitadel$nl" +
               "`t`t`tGame`t`t`t`tcitadel/addons$nl"
     $new = $raw.Substring(0,$idx) + $block + $raw.Substring($idx)
     [System.IO.File]::WriteAllText($gi, $new, (New-Object System.Text.UTF8Encoding($false)))
-    Ok "gameinfo.gi actualizado (paths de mods agregados)."
+    Ok "gameinfo.gi actualizado (rutas de mods agregadas)."
     return $true
 }
 
@@ -568,7 +568,7 @@ if($CheckUpdate){
 if(-not $Revert -and -not $NoUpdate -and -not $SkipUpdate){
     $info = Get-UpdateInfo
     if($info){
-        Warn "Nueva version disponible: $($info.Tag) (tenes v$($Config.version)). Actualizando..."
+        Warn "Nueva version disponible: $($info.Tag) (tienes v$($Config.version)). Actualizando..."
         if($info.Notes){ Write-Host ""; Write-Host $info.Notes; Write-Host "" }
         Invoke-SelfUpdate $info
     }
@@ -596,7 +596,7 @@ if($Revert){
         $installedIds = @(Get-ManifestModIds $m $allRevert)
         if($installedIds.Count -eq 0){ Fail "No hay mods instalados para desinstalar." }
         $picked = @(Read-ModSelection -all $allRevert -defaultIds @() -installedIds $installedIds -AllowNone)
-        if($picked.Count -eq 0){ Info "No se desinstalo nada."; exit 0 }
+        if($picked.Count -eq 0){ Info "No se ha desinstalado nada."; exit 0 }
         $removeIds = @($picked | ForEach-Object { [string]$_.id })
     }
 
@@ -688,7 +688,7 @@ elseif($m.PSObject.Properties.Name -contains "addedFiles"){ $prevAddons = @($m.a
 foreach($old in ($prevAddons | Where-Object { $_ } | Select-Object -Unique)){
     if(-not ($installedAddons -contains $old)){
         $target = Join-Path $addons $old
-        if(Test-Path -LiteralPath $target){ Remove-Item -LiteralPath $target -Force; Ok "Quitado (ya no esta en mods): $old" }
+        if(Test-Path -LiteralPath $target){ Remove-Item -LiteralPath $target -Force; Ok "Quitado (ya no figura en los mods): $old" }
         $bak = Join-Path $bakAddons $old
         if(Test-Path -LiteralPath $bak){ Copy-Item -LiteralPath $bak -Destination $target -Force; Ok "Restaurado original: $old" }
     }
@@ -709,4 +709,4 @@ $m | Add-Member -NotePropertyName frameworkVersion -NotePropertyValue $Config.ve
 $m | Add-Member -NotePropertyName gamePath         -NotePropertyValue $GamePath -Force
 Write-Manifest $m
 
-Ok "Instalacion completa. Abri Deadlock y elegi a Rat King."
+Ok "Instalacion completa. Abre Deadlock y elige tu personaje."

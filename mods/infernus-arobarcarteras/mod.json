@@ -1,9 +1,9 @@
 {
   "id": "infernus-arobarcarteras",
   "name": "Infernus",
-  "version": "1.0.1",
+  "version": "1.3.0",
   "author": "AntonioMendezRuiz",
-  "description": "Reproduce el audio de Arobarcarteras al usar Flame Dash de Infernus.",
+  "description": "Reproduce el audio de \"Paso que voy ardiendo\" al usar Flame Dash de Infernus.",
   "enabled": true,
   "addons": [
     "pak12_dir.vpk"
@@ -13,13 +13,15 @@
     {
       "file": "resource/localization/citadel_heroes/citadel_heroes_spanish.txt",
       "replacements": [
-        { "from": "Impulso\u00a0Llameante", "to": "\u00a1A robar carteras!" }
+        { "from": "Impulso\u00a0Llameante", "to": "¡Paso que voy ardiendo!" },
+        { "from": "¡A robar carteras!", "to": "¡Paso que voy ardiendo!" }
       ]
     },
     {
       "file": "resource/localization/citadel_heroes/citadel_heroes_latam.txt",
       "replacements": [
-        { "from": "Impulso\u00a0llameante", "to": "\u00a1A robar carteras!" }
+        { "from": "Impulso\u00a0llameante", "to": "¡Paso que voy ardiendo!" },
+        { "from": "¡A robar carteras!", "to": "¡Paso que voy ardiendo!" }
       ]
     }
   ]
