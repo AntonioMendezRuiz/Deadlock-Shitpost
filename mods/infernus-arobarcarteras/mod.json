@@ -1,9 +1,9 @@
 {
   "id": "infernus-arobarcarteras",
   "name": "Infernus",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "AntonioMendezRuiz",
-  "description": "Reproduce el audio de \"Paso que voy ardiendo\" al usar Flame Dash de Infernus.",
+  "description": "Reproduce el audio de \"Paso que voy ardiendo\" al usar Flame Dash de Infernus, con volumen reforzado.",
   "enabled": true,
   "addons": [
     "pak12_dir.vpk"

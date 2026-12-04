@@ -1,9 +1,9 @@
 {
   "id": "ratking-pp",
   "name": "Rat King",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "MagnoDeveloper",
-  "description": "Bandera con logo PP, audio de la definitiva y texto 'Por Espa\u00f1a'.",
+  "description": "Bandera con logo PP, audio de la definitiva con volumen reforzado y texto 'Por Espa\u00f1a'.",
   "enabled": true,
   "addons": [
     "pak01_dir.vpk",
