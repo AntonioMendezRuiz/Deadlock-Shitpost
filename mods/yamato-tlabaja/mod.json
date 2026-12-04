@@ -1,7 +1,7 @@
 {
   "id": "yamato-tlabaja",
   "name": "Yamato",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "AntonioMendezRuiz",
   "description": "Sustituye el sonido de la definitiva de Yamato por \"Tu tiene que tlabajal\" y cambia el nombre de la habilidad.",
   "enabled": true,
