@@ -1,6 +1,6 @@
 {
     "name": "Deadlock Mods",
-    "version": "1.22.1",
+    "version": "1.22.2",
     "repo": "AntonioMendezRuiz/Deadlock-Shitpost",
     "assetPattern": "deadlock-mods-.*\\.zip$"
 }
