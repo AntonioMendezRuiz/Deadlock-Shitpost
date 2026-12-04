@@ -55,6 +55,7 @@ y los archivos originales. Después reinicia Deadlock.
 | Infernus | Audio de "Paso que voy ardiendo" al usar Flame Dash y habilidad renombrada, con volumen reforzado. |
 | Mo & Krill | Camiseta roja del PSOE con logo para Mo & Krill. |
 | Rat King | Bandera de Rat King con logo PP, audio de la definitiva con volumen reforzado y texto "¡Por España!". |
+| Yamato | Audio de "Tu tiene que tlabajal" en la definitiva y habilidad renombrada. |
 
 
 ## Estructura

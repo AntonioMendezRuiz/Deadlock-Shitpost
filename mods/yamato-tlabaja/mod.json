@@ -1,0 +1,40 @@
+{
+  "id": "yamato-tlabaja",
+  "name": "Yamato",
+  "version": "1.0.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Sustituye el sonido de la definitiva de Yamato por \"Tu tiene que tlabajal\" y cambia el nombre de la habilidad.",
+  "enabled": true,
+  "addons": [
+    "pak17_dir.vpk"
+  ],
+  "files": [],
+  "localization": [
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_spanish.txt",
+      "replacements": [
+        {
+          "from": "Transformación Sombría",
+          "to": "Tu tiene que tlabajal"
+        },
+        {
+          "from": "Forma Sombría",
+          "to": "Tu tiene que tlabajal"
+        }
+      ]
+    },
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_latam.txt",
+      "replacements": [
+        {
+          "from": "Transformación sombría",
+          "to": "Tu tiene que tlabajal"
+        },
+        {
+          "from": "Forma sombría",
+          "to": "Tu tiene que tlabajal"
+        }
+      ]
+    }
+  ]
+}
