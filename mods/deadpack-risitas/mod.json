@@ -1,7 +1,7 @@
 {
   "id": "deadpack-risitas",
   "name": "Deadman Danny",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "AntonioMendezRuiz",
   "description": "Sustituye el sonido de la definitiva de Deadman Danny por el audio de Risitas, a volumen alto.",
   "enabled": true,
