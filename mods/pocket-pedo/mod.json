@@ -1,0 +1,13 @@
+{
+  "id": "pocket-pedo",
+  "name": "Pocket",
+  "version": "1.0.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Audio de \"pedo\" en la definitiva de Pocket, a volumen alto.",
+  "enabled": true,
+  "addons": [
+    "pak19_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}

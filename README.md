@@ -51,10 +51,13 @@ y los archivos originales. Después reinicia Deadlock.
 | Baba | Audio de "Y hace, ¡PUM! Ya está aquí la guerra" en Abuelita Patas Largas y audio personalizado en la ultimate, con volumen reforzado. |
 | Billy | Camiseta del Real Betis para Billy. |
 | Deadman Danny | Audio de Risitas en la definitiva, a volumen alto. |
+| Graves | Audio de "mano de mono" en la definitiva y "te arrepentirás" al lanzar el frasco de calaveras. |
 | Grey Talon | Cubo de Glovo con logo para Grey Talon (reemplaza el carcaj y quita la falda). |
 | Infernus | Audio de "Paso que voy ardiendo" al usar Flame Dash y habilidad renombrada, con volumen reforzado. |
 | Mo & Krill | Camiseta roja del PSOE con logo para Mo & Krill. |
+| Pocket | Audio de "pedo" en la definitiva, a volumen alto. |
 | Rat King | Bandera de Rat King con logo PP, audio de la definitiva con volumen reforzado y texto "¡Por España!". |
+| Venator | Audio de "papichulo" en la definitiva. |
 | Yamato | Audio de "Tu tiene que tlabajal" en la definitiva y habilidad renombrada. |
 
 

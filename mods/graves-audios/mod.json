@@ -1,0 +1,13 @@
+{
+  "id": "graves-audios",
+  "name": "Graves",
+  "version": "1.0.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Audio de \"mano de mono\" en la definitiva de Graves y \"te arrepentirás\" al lanzar el frasco de calaveras.",
+  "enabled": true,
+  "addons": [
+    "pak18_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}
