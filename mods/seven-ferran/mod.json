@@ -1,0 +1,13 @@
+{
+  "id": "seven-ferran",
+  "name": "Seven",
+  "version": "1.0.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Audio de \"ferran\" en la definitiva (Storm Cloud) de Seven, a volumen alto, y líneas de voz originales de la definitiva silenciadas.",
+  "enabled": true,
+  "addons": [
+    "pak23_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "muerte-oof",
+  "name": "Sonido de muerte",
+  "version": "1.0.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Al morir con cualquier personaje reproduce aleatoriamente uno de los dos audios \"oof\" (oof10 u oof25), a volumen alto.",
+  "enabled": true,
+  "addons": [
+    "pak24_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}
