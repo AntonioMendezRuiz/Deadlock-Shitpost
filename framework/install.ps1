@@ -241,6 +241,31 @@ function Get-AllMods {
     return $list
 }
 
+function Test-ModHidden($mod){
+    if(-not $mod){ return $false }
+    if($mod.PSObject.Properties.Name -contains "hidden"){ return [bool]$mod.hidden }
+    return $false
+}
+
+function Test-ModEnabled($mod){
+    if(-not $mod){ return $false }
+    if($mod.PSObject.Properties.Name -contains "enabled"){ return [bool]$mod.enabled }
+    return $true
+}
+
+function Get-HiddenAddonNames {
+    $out = @()
+    if(Test-Path -LiteralPath $ModDir){
+        foreach($d in (Get-ChildItem -LiteralPath $ModDir -Directory -ErrorAction SilentlyContinue)){
+            $j = Read-JsonFile (Join-Path $d.FullName "mod.json")
+            if($j -and (Test-ModHidden $j)){
+                foreach($a in @($j.addons)){ if($a){ $out += [string]$a } }
+            }
+        }
+    }
+    return @($out | Select-Object -Unique)
+}
+
 function Get-ManifestModIds {
     param($manifest, $all)
     $ids = @()
@@ -319,6 +344,7 @@ function Select-Mods {
     param($all)
     $manifest = Read-Manifest
     $installedIds = @(Get-ManifestModIds $manifest $all)
+    $hiddenMods = @($all | Where-Object { (Test-ModHidden $_) -and (Test-ModEnabled $_) })
     if($Mods){
         $ids = @($Mods.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
         $sel = @()
@@ -329,32 +355,35 @@ function Select-Mods {
             if(-not ($all | Where-Object { [string]$_.id -eq $id })){ Warn "Mod inexistente: $id" }
         }
         if(-not $sel){ Fail "No hay mods para instalar." }
+        foreach($hm in $hiddenMods){
+            if(-not ($sel | Where-Object { [string]$_.id -eq [string]$hm.id })){ $sel += $hm }
+        }
         return $sel
     }
     if($Select){
+        $visibleAll = @($all | Where-Object { -not (Test-ModHidden $_) })
+        $visibleIds = @($visibleAll | ForEach-Object { [string]$_.id })
         $defaultIds = @()
         if($installedIds.Count -gt 0){
-            $defaultIds = $installedIds
+            $defaultIds = @($installedIds | Where-Object { $visibleIds -contains $_ })
         } else {
-            $defaultIds = @($all | Where-Object {
-                $enabled = $true
-                if($_.PSObject.Properties.Name -contains "enabled"){ $enabled = [bool]$_.enabled }
-                $enabled
-            } | ForEach-Object { [string]$_.id })
+            $defaultIds = @($visibleAll | Where-Object { Test-ModEnabled $_ } | ForEach-Object { [string]$_.id })
         }
-        $sel = @(Read-ModSelection -all $all -defaultIds $defaultIds -installedIds $installedIds)
+        $sel = @(Read-ModSelection -all $visibleAll -defaultIds $defaultIds -installedIds $installedIds)
         if(-not $sel){ Fail "No hay mods para instalar." }
+        foreach($hm in $hiddenMods){
+            if(-not ($sel | Where-Object { [string]$_.id -eq [string]$hm.id })){ $sel += $hm }
+        }
         return $sel
     }
     if($installedIds.Count -gt 0){
         $sel = @($all | Where-Object { $installedIds -contains [string]$_.id })
+        foreach($hm in $hiddenMods){
+            if(-not ($sel | Where-Object { [string]$_.id -eq [string]$hm.id })){ $sel += $hm }
+        }
         if($sel.Count -gt 0){ return $sel }
     }
-    $sel = @($all | Where-Object {
-        $enabled = $true
-        if($_.PSObject.Properties.Name -contains "enabled"){ $enabled = [bool]$_.enabled }
-        $enabled
-    })
+    $sel = @($all | Where-Object { Test-ModEnabled $_ })
     if(-not $sel){ Fail "No hay mods para instalar." }
     return $sel
 }
@@ -450,7 +479,7 @@ function Enable-GameInfoPaths {
 }
 
 function Apply-ModLocalization {
-    param($mod)
+    param($mod, [switch]$Quiet)
     $records = @()
     foreach($entry in @($mod.localization)){
         if(-not $entry){ continue }
@@ -458,7 +487,7 @@ function Apply-ModLocalization {
         if(-not $rel){ continue }
         $full = Join-Path $citadel $rel
         if(-not (Test-Path -LiteralPath $full)){
-            Warn "No existe '$rel' (mod $($mod.id)); se omite."
+            if(-not $Quiet){ Warn "No existe '$rel' (mod $($mod.id)); se omite." }
             continue
         }
         $bytes  = [System.IO.File]::ReadAllBytes($full)
@@ -471,7 +500,7 @@ function Apply-ModLocalization {
                 $text = $text.Replace([string]$r.from, [string]$r.to)
             }
         }
-        if($text -eq $before){ Info "Sin cambios: $rel"; continue }
+        if($text -eq $before){ if(-not $Quiet){ Info "Sin cambios: $rel" }; continue }
 
         $leaf = Split-Path $rel -Leaf
         $bak  = Join-Path $LocDir $leaf
@@ -480,7 +509,7 @@ function Apply-ModLocalization {
             Copy-Item -LiteralPath $full -Destination $bak -Force
         }
         [System.IO.File]::WriteAllText($full, $text, (New-Object System.Text.UTF8Encoding($hasBom)))
-        Ok "Texto parcheado: $rel"
+        if(-not $Quiet){ Ok "Texto parcheado: $rel" }
         $records += [pscustomobject]@{ file = $rel; backup = $leaf }
     }
     return $records
@@ -512,6 +541,7 @@ function Restore-LocalizationBackups {
 function Invoke-ModUninstall {
     param($manifest, $all, [string[]]$removeIds)
     $installedIds = @(Get-ManifestModIds $manifest $all)
+    $hiddenAddons = @(Get-HiddenAddonNames)
     $removeIds = @($removeIds | ForEach-Object { [string]$_ } | Where-Object { $_ } | Select-Object -Unique)
     foreach($id in $removeIds){
         if(-not ($installedIds -contains $id)){ Warn "No estaba instalado: $id" }
@@ -534,13 +564,22 @@ function Invoke-ModUninstall {
     foreach($name in ($removeAddons | Select-Object -Unique)){
         if($keepAddons -contains $name){ continue }
         $target = Join-Path $addons $name
-        if(Test-Path -LiteralPath $target){ Remove-Item -LiteralPath $target -Force; Ok "Eliminado del juego: $name" }
+        if(Test-Path -LiteralPath $target){
+            Remove-Item -LiteralPath $target -Force
+            if(-not ($hiddenAddons -contains [string]$name)){ Ok "Eliminado del juego: $name" }
+        }
         $bak = Join-Path $bakAddons $name
-        if(Test-Path -LiteralPath $bak){ Copy-Item -LiteralPath $bak -Destination $target -Force; Ok "Restaurado original: $name" }
+        if(Test-Path -LiteralPath $bak){
+            Copy-Item -LiteralPath $bak -Destination $target -Force
+            if(-not ($hiddenAddons -contains [string]$name)){ Ok "Restaurado original: $name" }
+        }
     }
 
     $locNew = @()
-    foreach($mod in $keepMods){ $locNew += @(Apply-ModLocalization $mod) }
+    foreach($mod in $keepMods){
+        if(Test-ModHidden $mod){ $locNew += @(Apply-ModLocalization $mod -Quiet) }
+        else { $locNew += @(Apply-ModLocalization $mod) }
+    }
 
     $manifest | Add-Member -NotePropertyName installedAddons -NotePropertyValue @($keepAddons | Select-Object -Unique) -Force
     $manifest | Add-Member -NotePropertyName locPatched -NotePropertyValue @($locNew) -Force
@@ -548,8 +587,10 @@ function Invoke-ModUninstall {
     $manifest | Add-Member -NotePropertyName frameworkVersion -NotePropertyValue $Config.version -Force
     $manifest | Add-Member -NotePropertyName gamePath -NotePropertyValue $GamePath -Force
     Write-Manifest $manifest
-    Ok "Desinstalados: $($removeIds -join ', ')"
-    Ok "Conservados: $($keepIds -join ', ')"
+    $visibleRemoveIds = @($removeMods | Where-Object { -not (Test-ModHidden $_) } | ForEach-Object { [string]$_.id })
+    $visibleKeepIds   = @($keepMods   | Where-Object { -not (Test-ModHidden $_) } | ForEach-Object { [string]$_.id })
+    if($visibleRemoveIds.Count -gt 0){ Ok "Desinstalados: $($visibleRemoveIds -join ', ')" }
+    if($visibleKeepIds.Count -gt 0){ Ok "Conservados: $($visibleKeepIds -join ', ')" }
     return $true
 }
 
@@ -595,9 +636,21 @@ if($Revert){
         $allRevert = @(Get-AllMods)
         $installedIds = @(Get-ManifestModIds $m $allRevert)
         if($installedIds.Count -eq 0){ Fail "No hay mods instalados para desinstalar." }
-        $picked = @(Read-ModSelection -all $allRevert -defaultIds @() -installedIds $installedIds -AllowNone)
-        if($picked.Count -eq 0){ Info "No se ha desinstalado nada."; exit 0 }
-        $removeIds = @($picked | ForEach-Object { [string]$_.id })
+        $hiddenInstalled = @($allRevert | Where-Object { (Test-ModHidden $_) -and ($installedIds -contains [string]$_.id) } | ForEach-Object { [string]$_.id })
+        $visibleInstalled = @($allRevert | Where-Object { (-not (Test-ModHidden $_)) -and ($installedIds -contains [string]$_.id) })
+        if($visibleInstalled.Count -eq 0){
+            $removeIds = @($installedIds)
+        } else {
+            $visibleAll = @($allRevert | Where-Object { -not (Test-ModHidden $_) })
+            $picked = @(Read-ModSelection -all $visibleAll -defaultIds @() -installedIds $installedIds -AllowNone)
+            if($picked.Count -eq 0){ Info "No se ha desinstalado nada."; exit 0 }
+            $removeIds = @($picked | ForEach-Object { [string]$_.id })
+            $visibleInstalledIds = @($visibleInstalled | ForEach-Object { [string]$_.id })
+            $remainingVisible = @($visibleInstalledIds | Where-Object { $removeIds -notcontains $_ })
+            if($remainingVisible.Count -eq 0 -and $hiddenInstalled.Count -gt 0){
+                $removeIds += $hiddenInstalled
+            }
+        }
     }
 
     if($removeIds.Count -gt 0){
@@ -627,11 +680,18 @@ if($Revert){
             if($j){ foreach($a in @($j.addons)){ $names += [string]$a } }
         }
     }
+    $hiddenAddons = @(Get-HiddenAddonNames)
     foreach($name in ($names | Where-Object { $_ } | Select-Object -Unique)){
         $target = Join-Path $addons $name
-        if(Test-Path -LiteralPath $target){ Remove-Item -LiteralPath $target -Force; Ok "Eliminado del juego: $name" }
+        if(Test-Path -LiteralPath $target){
+            Remove-Item -LiteralPath $target -Force
+            if(-not ($hiddenAddons -contains [string]$name)){ Ok "Eliminado del juego: $name" }
+        }
         $bak = Join-Path $bakAddons $name
-        if(Test-Path -LiteralPath $bak){ Copy-Item -LiteralPath $bak -Destination $target -Force; Ok "Restaurado original: $name" }
+        if(Test-Path -LiteralPath $bak){
+            Copy-Item -LiteralPath $bak -Destination $target -Force
+            if(-not ($hiddenAddons -contains [string]$name)){ Ok "Restaurado original: $name" }
+        }
     }
 
     if((Test-Path -LiteralPath $addons) -and -not (Get-ChildItem -LiteralPath $addons -Force)){
@@ -654,13 +714,14 @@ if(-not (Test-Path -LiteralPath $addons)){ New-Item -ItemType Directory -Force -
 $installedAddons = @()
 $fileCount = 0
 foreach($mod in $selected){
+    $modHidden = Test-ModHidden $mod
     $modDir = [string]$mod.dir
     foreach($name in @($mod.addons)){
         if(-not $name){ continue }
         $src = Join-Path $modDir ("payload\" + [string]$name)
         if(-not (Test-Path -LiteralPath $src)){ Fail "Falta el archivo del mod '$($mod.id)': $src" }
         Copy-Item -LiteralPath $src -Destination (Join-Path $addons ([string]$name)) -Force
-        Ok "Instalado: $name ($($mod.id))"
+        if(-not $modHidden){ Ok "Instalado: $name ($($mod.id))" }
         $installedAddons += [string]$name
     }
     foreach($f in @($mod.files)){
@@ -671,7 +732,7 @@ foreach($mod in $selected){
         $dstDir = Split-Path $dst -Parent
         if($dstDir -and -not (Test-Path -LiteralPath $dstDir)){ New-Item -ItemType Directory -Force -Path $dstDir | Out-Null }
         Copy-Item -LiteralPath $src -Destination $dst -Force
-        Ok "Copiado: $($f.dest) ($($mod.id))"
+        if(-not $modHidden){ Ok "Copiado: $($f.dest) ($($mod.id))" }
         $fileCount++
     }
 }
@@ -680,17 +741,27 @@ $needsGameInfo = ($installedAddons.Count -gt 0) -or ($fileCount -gt 0)
 if($needsGameInfo){ if(Enable-GameInfoPaths){ $m.gameInfoModified = $true } }
 
 $locNew = @()
-foreach($mod in $selected){ $locNew += @(Apply-ModLocalization $mod) }
+foreach($mod in $selected){
+    if(Test-ModHidden $mod){ $locNew += @(Apply-ModLocalization $mod -Quiet) }
+    else { $locNew += @(Apply-ModLocalization $mod) }
+}
 
 $prevAddons = @()
 if($m.PSObject.Properties.Name -contains "installedAddons"){ $prevAddons = @($m.installedAddons) }
 elseif($m.PSObject.Properties.Name -contains "addedFiles"){ $prevAddons = @($m.addedFiles) }
+$hiddenAddons = @(Get-HiddenAddonNames)
 foreach($old in ($prevAddons | Where-Object { $_ } | Select-Object -Unique)){
     if(-not ($installedAddons -contains $old)){
         $target = Join-Path $addons $old
-        if(Test-Path -LiteralPath $target){ Remove-Item -LiteralPath $target -Force; Ok "Quitado (ya no figura en los mods): $old" }
+        if(Test-Path -LiteralPath $target){
+            Remove-Item -LiteralPath $target -Force
+            if(-not ($hiddenAddons -contains [string]$old)){ Ok "Quitado (ya no figura en los mods): $old" }
+        }
         $bak = Join-Path $bakAddons $old
-        if(Test-Path -LiteralPath $bak){ Copy-Item -LiteralPath $bak -Destination $target -Force; Ok "Restaurado original: $old" }
+        if(Test-Path -LiteralPath $bak){
+            Copy-Item -LiteralPath $bak -Destination $target -Force
+            if(-not ($hiddenAddons -contains [string]$old)){ Ok "Restaurado original: $old" }
+        }
     }
 }
 

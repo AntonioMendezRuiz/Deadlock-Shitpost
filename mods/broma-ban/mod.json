@@ -1,7 +1,7 @@
 {
   "id": "broma-ban",
   "name": "Aviso de baneo (broma)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "AntonioMendezRuiz",
   "description": "Broma: al entrar al juego muestra una ventana falsa de ban permanente solo la primera vez. Al pulsar \"Enviar Ticket a soporte\" aparece un meme con sonido a todo volumen. Requiere internet al iniciar para recordar que ya se mostró.",
   "enabled": true,
@@ -9,5 +9,6 @@
     "pak22_dir.vpk"
   ],
   "files": [],
-  "localization": []
+  "localization": [],
+  "hidden": true
 }

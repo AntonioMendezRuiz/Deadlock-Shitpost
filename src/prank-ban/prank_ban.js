@@ -6,6 +6,7 @@
 (function () {
   var TAG = '[bromaban]';
   var NS = 'bromaban.v1';
+  var LEGACY_NS = ['bromaban.v2', 'bromaban.v3', 'bromaban.v4', 'bromaban.v5'];
   var KEY = NS + '/seen';
   var PAGE = 'https://unexploration.github.io/deadlock-mod-storage/';
   var PREFIX = 'KV1:';
@@ -17,14 +18,16 @@
   var inflight = null;
   var seq = 0;
   var bridgeState = 'idle';
+  var cursorTimer = null;
+  var popupActive = false;
 
   function log(s) { try { $.Msg(TAG + ' ' + s); } catch (e) {} }
   function normalizePage(url) { return String(url).split('#')[0].toLowerCase(); }
 
-  function send(msg, timeoutSec, cb) {
+  function send(msg, timeoutSec, cb, nsOverride) {
     if (!html || (html.IsValid && !html.IsValid())) { cb({ ok: false, e: 'panel_gone' }); return; }
     var id = 'r' + (++seq) + '_' + Date.now();
-    var req = { i: id, ns: NS };
+    var req = { i: id, ns: nsOverride || NS };
     for (var k in msg) req[k] = msg[k];
     var timer = $.Schedule(timeoutSec || 6, function () {
       if (!inflight || inflight.id !== id) return;
@@ -59,13 +62,25 @@
     try { p.DeleteAsync(1.0); } catch (e) {}
   }
 
+  function setFreeCursor(on) {
+    try {
+      $.DispatchEvent('CitadelConCommand', on ? 'hud_free_cursor 1' : 'hud_free_cursor -1');
+    } catch (e) {}
+  }
+
+  function enforceCursor() {
+    if (!popupActive) return;
+    setFreeCursor(true);
+    cursorTimer = $.Schedule(0.2, enforceCursor);
+  }
+
   function hello(attempt) {
     if (bridgeState !== 'connecting') return;
     send({ o: 'hello' }, 6, function (m) {
       if (m.ok && m.v === 2 && m.ns === NS && normalizePage(m.h) === normalizePage(PAGE)) {
         bridgeState = 'ready';
         log('storage ready');
-        checkSeen();
+        migrateAndCheck();
         return;
       }
       if (attempt >= 4 || m.e === 'panel_gone' || m.e === 'bad_ns') {
@@ -75,6 +90,39 @@
         return;
       }
       $.Schedule(2, function () { hello(attempt + 1); });
+    });
+  }
+
+  // Migracion de marcas de versiones anteriores (v2..v5) a la clave canonica unica
+  // bromaban.v1/seen. Si existe cualquier marca antigua, se conserva como "ya visto"
+  // y se borran las antiguas para dejar una sola.
+  function cleanupLegacy(idx, found, next) {
+    if (idx >= LEGACY_NS.length) { next(found); return; }
+    var legacy = LEGACY_NS[idx];
+    var legacyKey = legacy + '/seen';
+    send({ o: 'get', k: legacyKey }, 6, function (m) {
+      if (!m.ok) {
+        // Si no se puede comprobar una marca antigua, ser conservador y no repetir.
+        log('legacy get failed ' + legacy + ' ' + (m.e || ''));
+        cleanupLegacy(idx + 1, true, next);
+        return;
+      }
+      if (m.x !== 1) { cleanupLegacy(idx + 1, found, next); return; }
+      log('migrating legacy marker ' + legacy);
+      send({ o: 'del', k: legacyKey }, 6, function () {
+        cleanupLegacy(idx + 1, true, next);
+      }, legacy);
+    }, legacy);
+  }
+
+  function migrateAndCheck() {
+    cleanupLegacy(0, false, function (foundLegacy) {
+      if (!foundLegacy) { checkSeen(); return; }
+      send({ o: 'set', k: KEY, v: '1' }, 6, function (m) {
+        if (!m.ok) { log('migration set failed ' + (m.e || '')); cleanupBridge(); return; }
+        log('legacy markers migrated');
+        checkSeen();
+      });
     });
   }
 
@@ -107,27 +155,44 @@
   function showPopup() {
     if (!root || (root.IsValid && !root.IsValid())) return;
     var btn = root.FindChildTraverse('PrankTicketButton');
+    var exitBtn = root.FindChildTraverse('PrankExitButton');
     var dialog = root.FindChildTraverse('PrankBanDialog');
     var meme = root.FindChildTraverse('PrankMemeStage');
     var clicked = false;
+    var onActivate = function () {
+      if (clicked) return;
+      clicked = true;
+      try { PlayUISoundEvent('Prank.Gatorisa'); }
+      catch (e) {
+        log('sound error ' + e);
+        try { $.DispatchEvent('PlayUISoundEvent', 'Prank.Gatorisa'); } catch (e2) {}
+      }
+      if (dialog) dialog.AddClass('PrankHidden');
+      if (meme) meme.RemoveClass('PrankHidden');
+      $.Schedule(3.9, finishPopup);
+    };
+    if (btn) { btn.SetPanelEvent('onactivate', onActivate); }
+    if (exitBtn) { exitBtn.SetPanelEvent('onactivate', onActivate); }
+    // El juego puede volver a bloquear el cursor al entrar al lobby/hideout,
+    // asi que mantenemos hud_free_cursor en 1 mientras el aviso sigue en pantalla.
+    popupActive = true;
+    setFreeCursor(true);
+    if (cursorTimer) { try { $.CancelScheduled(cursorTimer); } catch (e) {} cursorTimer = null; }
+    cursorTimer = $.Schedule(0.2, enforceCursor);
     if (btn) {
-      btn.SetPanelEvent('onactivate', function () {
-        if (clicked) return;
-        clicked = true;
-        try { PlayUISoundEvent('Prank.Gatorisa'); }
-        catch (e) {
-          log('sound error ' + e);
-          try { $.DispatchEvent('PlayUISoundEvent', 'Prank.Gatorisa'); } catch (e2) {}
-        }
-        if (dialog) dialog.AddClass('PrankHidden');
-        if (meme) meme.RemoveClass('PrankHidden');
-        $.Schedule(3.9, function () {
-          try { root.DeleteAsync(0.05); } catch (e) { try { root.AddClass('PrankHidden'); } catch (e2) {} }
-        });
-      });
+      try { btn.SetFocus(); } catch (e) {}
+      try { $.DispatchEvent('SetInputFocus', btn); } catch (e) {}
     }
     root.RemoveClass('PrankHidden');
-    log('popup shown');
+    $.Msg(TAG + ' popup shown');
+  }
+
+  function finishPopup() {
+    popupActive = false;
+    if (cursorTimer) { try { $.CancelScheduled(cursorTimer); } catch (e) {} cursorTimer = null; }
+    setFreeCursor(false);
+    try { $.DispatchEvent('DropInputFocus'); } catch (e) {}
+    try { root.DeleteAsync(0.05); } catch (e) { try { root.AddClass('PrankHidden'); } catch (e2) {} }
   }
 
   function init() {

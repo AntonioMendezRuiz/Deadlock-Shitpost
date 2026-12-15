@@ -24,28 +24,17 @@
 		<Panel id="PrankBanRoot" class="PrankHidden" hittest="true" hittestchildren="true">
 			<Panel class="PrankDim" hittest="false" />
 			<Panel id="PrankBanDialog" class="PrankBanDialog">
-				<Label class="PrankKicker" text="DEADLOCK · MODERACIÓN DE CUENTA" />
-				<Label class="PrankTitle" text="BAN PERMANENTE" />
-				<Panel class="PrankRule" />
-				<Label class="PrankBody" text="Esta cuenta ha sido suspendida de forma permanente por uso indebido del servicio." />
-				<Panel class="PrankInfo">
-					<Panel class="PrankInfoRow">
-						<Label class="PrankInfoKey" text="Motivo" />
-						<Label class="PrankInfoValue" text="Uso indebido del servicio" />
-					</Panel>
-					<Panel class="PrankInfoRow">
-						<Label class="PrankInfoKey" text="Duración" />
-						<Label class="PrankInfoValue" text="Permanente" />
-					</Panel>
-					<Panel class="PrankInfoRow">
-						<Label class="PrankInfoKey" text="Estado" />
-						<Label class="PrankInfoValue PrankDanger" text="Cuenta restringida" />
-					</Panel>
+				<Label class="PrankTitle" text="Error" />
+				<Label class="PrankBody" text="You have been permanently banned from playing in this mode due to misuse of the service." />
+				<Label class="PrankMeta" text="Case ID: DL-4821-7F3A · Infraction 4.2 — Misuse of Service · Status: Permanent" />
+				<Panel class="PrankButtonRow">
+					<Button id="PrankTicketButton" class="PrankButton">
+						<Label text="Submit Support Ticket" />
+					</Button>
+					<Button id="PrankExitButton" class="PrankButton">
+						<Label text="Exit Game" />
+					</Button>
 				</Panel>
-				<Label class="PrankFoot" text="Si consideras que se trata de un error, contacta con soporte para revisar tu caso." />
-				<Button id="PrankTicketButton" class="PrankButton">
-					<Label text="Enviar Ticket a soporte" />
-				</Button>
 			</Panel>
 			<Panel id="PrankMemeStage" class="PrankHidden" hittest="false">
 				<Image id="PrankMemeImage" class="PrankMemeImage" src="file://{images}/prank/memegato.png" scaling="stretch-to-fit-y-preserve-aspect" />
