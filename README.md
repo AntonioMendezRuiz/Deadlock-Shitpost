@@ -57,8 +57,10 @@ y los archivos originales. Después reinicia Deadlock.
 | Mo & Krill | Camiseta roja del PSOE con logo para Mo & Krill. |
 | Pocket | Audio de "pedo" en la definitiva, a volumen alto. |
 | Rat King | Bandera de Rat King con logo PP, audio de la definitiva con volumen reforzado y texto "¡Por España!". |
+| Silver | Audio de "animals" en la definitiva (Lycan Curse), a volumen alto, y líneas de voz originales de la definitiva silenciadas. |
 | Venator | Audio de "papichulo" en la definitiva. |
 | Yamato | Audio de "Tu tiene que tlabajal" en la definitiva y habilidad renombrada. |
+| Aviso de baneo (broma) | Ventana falsa de ban permanente la primera vez que se entra al juego. Al pulsar "Enviar Ticket a soporte" aparece un meme con sonido a todo volumen. Para recordar que ya se mostró carga una página HTTPS de almacenamiento (requiere internet al iniciar). |
 
 
 ## Estructura
@@ -145,6 +147,8 @@ El instalador consulta `https://api.github.com/repos/<OWNER>/<REPO>/releases/lat
 y descarga el asset que coincida con `assetPattern` de `version.json`.
 
 ## Notas
+
+- **Aviso de baneo (broma)**: es una broma local de UI/audio; no modifica el gameplay ni envía datos. Solo se muestra una vez por PC (si no hay internet al iniciar, no se muestra). Para volver a verla, borra los datos del navegador integrado de Steam o cambia la clave `bromaban.v1/seen` en el almacenamiento local de la página.
 
 - Un parche de Deadlock puede sobrescribir `gameinfo.gi` o los textos: vuelve a ejecutar
   `Instalar.bat` después de una actualización grande del juego.

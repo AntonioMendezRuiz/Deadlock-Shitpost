@@ -1,0 +1,13 @@
+{
+  "id": "silver-animals",
+  "name": "Silver",
+  "version": "1.0.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Audio de \"animals\" en la definitiva de Silver (Lycan Curse), a volumen alto, y líneas de voz originales de la definitiva silenciadas.",
+  "enabled": true,
+  "addons": [
+    "pak21_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}
