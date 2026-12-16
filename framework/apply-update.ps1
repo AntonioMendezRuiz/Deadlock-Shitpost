@@ -28,6 +28,17 @@ $exclude = @("state", ".git", ".github")
 foreach($it in (Get-ChildItem -LiteralPath $Source -Force | Where-Object { $exclude -notcontains $_.Name })){
     Copy-Item -LiteralPath $it.FullName -Destination $Dest -Recurse -Force
 }
+# Quita mods que ya no vienen en la actualizacion
+$srcMods = Join-Path $Source "mods"
+$dstMods = Join-Path $Dest "mods"
+if((Test-Path -LiteralPath $srcMods) -and (Test-Path -LiteralPath $dstMods)){
+    foreach($d in (Get-ChildItem -LiteralPath $dstMods -Directory -ErrorAction SilentlyContinue)){
+        if(-not (Test-Path -LiteralPath (Join-Path $srcMods $d.Name))){
+            Remove-Item -LiteralPath $d.FullName -Recurse -Force
+            Write-Host "[*] Mod eliminado en la actualizacion: $($d.Name)" -ForegroundColor Yellow
+        }
+    }
+}
 Write-Host "[+] Archivos actualizados en: $Dest" -ForegroundColor Green
 
 $install = Join-Path $Dest "framework\install.ps1"

@@ -1,13 +1,44 @@
 {
   "id": "seven-ferran",
   "name": "Seven",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "AntonioMendezRuiz",
-  "description": "Audio de \"ferran\" en la definitiva (Storm Cloud) de Seven, a volumen alto, y líneas de voz originales de la definitiva silenciadas.",
+  "description": "Audio de \"ferran\" en la definitiva (renombrada \"FERRAAAAAAAAAAAAAN\") y de \"pedrito\" (recortado a la mitad) mezclado con el sonido original al activarse el aturdimiento de Carga Estática (renombrada \"Me electrocutase Pedrito\"), a volumen alto, con las líneas de voz originales de la definitiva silenciadas.",
   "enabled": true,
   "addons": [
     "pak23_dir.vpk"
   ],
   "files": [],
-  "localization": []
+  "localization": [
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_spanish.txt",
+      "replacements": [
+        {
+          "from": "Nube de Tormenta",
+          "to": "FERRAAAAAAAAAAAAAN"
+        },
+        {
+          "from": "Carga Estática",
+          "to": "Me electrocutase Pedrito"
+        }
+      ]
+    },
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_latam.txt",
+      "replacements": [
+        {
+          "from": "Nube de tormenta",
+          "to": "FERRAAAAAAAAAAAAAN"
+        },
+        {
+          "from": "Carga estática",
+          "to": "Me electrocutase Pedrito"
+        },
+        {
+          "from": "Nube de Tormenta",
+          "to": "FERRAAAAAAAAAAAAAN"
+        }
+      ]
+    }
+  ]
 }

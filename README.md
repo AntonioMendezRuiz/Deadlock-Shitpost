@@ -57,9 +57,9 @@ y los archivos originales. Después reinicia Deadlock.
 | Mo & Krill | Camiseta roja del PSOE con logo para Mo & Krill. |
 | Pocket | Audio de "pedo" en la definitiva, a volumen alto. |
 | Rat King | Bandera de Rat King con logo PP, audio de la definitiva con volumen reforzado y texto "¡Por España!". |
-| Seven | Audio de "ferran" en la definitiva (Storm Cloud), a volumen alto, y líneas de voz originales de la definitiva silenciadas. |
+| Seven | Audio de "ferran" en la definitiva (renombrada "FERRAAAAAAAAAAAAAN") y de "pedrito" (recortado a la mitad) mezclado con el sonido original al activarse el aturdimiento de Carga Estática (renombrada "Me electrocutase Pedrito"), a volumen alto, con las líneas de voz originales de la definitiva silenciadas. |
 | Silver | Audio de "animals" en la definitiva (Lycan Curse), a volumen alto, y líneas de voz originales de la definitiva silenciadas. |
-| Sonido de muerte | Al morir con cualquier personaje reproduce aleatoriamente uno de los audios "oof10" u "oof25", a volumen alto. |
+| Sonidos Oof | Al morir un personaje elige al azar entre "oof10", "oof25" u "oofreverb"; al morir el Mid Boss suena "oofmidboss"; y al finalizar la partida suena "oof2". Todo a volumen alto. |
 | Venator | Audio de "papichulo" en la definitiva. |
 | Yamato | Audio de "Tu tiene que tlabajal" en la definitiva y habilidad renombrada. |
 
