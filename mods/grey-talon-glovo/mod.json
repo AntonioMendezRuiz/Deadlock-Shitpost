@@ -1,13 +1,33 @@
 {
   "id": "grey-talon-glovo",
   "name": "Grey Talon",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "author": "AntonioMendezRuiz",
-  "description": "Cubo de Glovo con logo para Grey Talon (reemplaza el carcaj y quita la falda).",
+  "description": "Cubo de Glovo con logo para Grey Talon (reemplaza el carcaj y quita la falda), habilidad definitiva renombrada a \"Hostia tio que no lo enchufao\" y audio de \"noloenchufao\" en la definitiva, a volumen muy alto, con las líneas de voz originales de la definitiva silenciadas.",
   "enabled": true,
   "addons": [
-    "pak14_dir.vpk"
+    "pak14_dir.vpk",
+    "pak25_dir.vpk"
   ],
   "files": [],
-  "localization": []
+  "localization": [
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_spanish.txt",
+      "replacements": [
+        {
+          "from": "Búho Guiado",
+          "to": "Hostia tio que no lo enchufao"
+        }
+      ]
+    },
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_latam.txt",
+      "replacements": [
+        {
+          "from": "Búho guiado",
+          "to": "Hostia tio que no lo enchufao"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,13 @@
+{
+  "id": "ivy-ultimate",
+  "name": "Ivy",
+  "version": "1.0.3",
+  "author": "AntonioMendezRuiz",
+  "description": "En la definitiva de Ivy reproduce \"vamoairno\" al recoger a un aliado del suelo y \"yvolo\" al lanzarlo desde el aire, a volumen muy alto, con las líneas de voz originales de la definitiva silenciadas.",
+  "enabled": true,
+  "addons": [
+    "pak27_dir.vpk"
+  ],
+  "files": [],
+  "localization": []
+}

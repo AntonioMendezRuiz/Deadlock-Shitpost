@@ -1,0 +1,36 @@
+{
+  "id": "bebop-gancho",
+  "name": "Bebop",
+  "version": "1.2.0",
+  "author": "AntonioMendezRuiz",
+  "description": "Renombra la habilidad del gancho a \"Vente pa ca, dámelo ya\". Al impactar contra un enemigo reproduce aleatoriamente \"dameloya\" o \"venpapipapi\", y al explotar la bomba adhesiva reproduce \"bombazo\"; todo a volumen muy alto.",
+  "enabled": true,
+  "addons": [
+    "pak26_dir.vpk"
+  ],
+  "files": [],
+  "localization": [
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_spanish.txt",
+      "replacements": [
+        {
+          "from": "Brazo Mecánico",
+          "to": "Vente pa ca, dámelo ya"
+        }
+      ]
+    },
+    {
+      "file": "resource/localization/citadel_heroes/citadel_heroes_latam.txt",
+      "replacements": [
+        {
+          "from": "Brazo mecánico",
+          "to": "Vente pa ca, dámelo ya"
+        },
+        {
+          "from": "Brazo mecánico",
+          "to": "Vente pa ca, dámelo ya"
+        }
+      ]
+    }
+  ]
+}

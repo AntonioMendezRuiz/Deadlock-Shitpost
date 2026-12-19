@@ -49,17 +49,19 @@ y los archivos originales. Después reinicia Deadlock.
 | Personaje | Descripción |
 |---|---|
 | Baba | Audio de "Y hace, ¡PUM! Ya está aquí la guerra" en Abuelita Patas Largas y audio personalizado en la ultimate, con volumen reforzado. |
+| Bebop | Habilidad del gancho renombrada a "Vente pa ca, dámelo ya". Al impactar contra un enemigo reproduce aleatoriamente "dameloya" o "venpapipapi", y al explotar la bomba adhesiva reproduce "bombazo"; todo a volumen muy alto. |
 | Billy | Camiseta del Real Betis para Billy. |
 | Deadman Danny | Audio de Risitas en la definitiva, a volumen alto. |
 | Graves | Audio de "mano de mono" en la definitiva y "te arrepentirás" al lanzar el frasco de calaveras. |
-| Grey Talon | Cubo de Glovo con logo para Grey Talon (reemplaza el carcaj y quita la falda). |
+| Grey Talon | Cubo de Glovo con logo para Grey Talon (reemplaza el carcaj y quita la falda), habilidad definitiva renombrada a "Hostia tio que no lo enchufao" y audio de "noloenchufao" en la definitiva, a volumen muy alto, con las líneas de voz originales de la definitiva silenciadas. |
 | Infernus | Audio de "Paso que voy ardiendo" al usar Flame Dash y habilidad renombrada, con volumen reforzado. |
+| Ivy | Audio de "vamoairno" al lanzar la definitiva y recoger a un aliado del suelo y de "yvolo" al lanzarlo desde el aire, a volumen muy alto, con las líneas de voz originales de la definitiva silenciadas. |
 | Mo & Krill | Camiseta roja del PSOE con logo para Mo & Krill. |
 | Pocket | Audio de "pedo" en la definitiva, a volumen alto. |
 | Rat King | Bandera de Rat King con logo PP, audio de la definitiva con volumen reforzado y texto "¡Por España!". |
 | Seven | Audio de "ferran" en la definitiva (renombrada "FERRAAAAAAAAAAAAAN") y de "pedrito" (recortado a la mitad) mezclado con el sonido original al activarse el aturdimiento de Carga Estática (renombrada "Me electrocutase Pedrito"), a volumen alto, con las líneas de voz originales de la definitiva silenciadas. |
 | Silver | Audio de "animals" en la definitiva (Lycan Curse), a volumen alto, y líneas de voz originales de la definitiva silenciadas. |
-| Sonidos Oof | Al morir un personaje elige al azar entre "oof10", "oof25" u "oofreverb"; al morir el Mid Boss suena "oofmidboss"; y al finalizar la partida suena "oof2". Todo a volumen alto. |
+| Sonidos Oof | Al morir un personaje elige al azar entre "oof10", "oof25", "oofreverb" o "esguince"; al morir el Mid Boss suena "oofmidboss"; y al finalizar la partida suena "oof2". Todo a volumen alto. |
 | Venator | Audio de "papichulo" en la definitiva. |
 | Yamato | Audio de "Tu tiene que tlabajal" en la definitiva y habilidad renombrada. |
 
